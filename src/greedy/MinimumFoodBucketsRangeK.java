@@ -3,27 +3,26 @@ package greedy;
 import java.util.Scanner;
 
 /*
- * Problem: Minimum Number of Food Buckets with Range K (Variation)
- * Pattern: Greedy + Frontier Jump + Nearest Valid Index Precomputation
+ * सवाल: Range K Food Buckets (कम से कम कितने buckets चाहिए?)
+ * पैटर्न: Greedy + सबसे दाएँ वाली खाली जगह (Rightmost '.') + सीधा आगे कूदना
  *
- * Core Intuition:
- * - Hamster at index i can be fed by a bucket at index j if |i - j| <= k (i.e., j in [i - k, i + k]).
- * - To maximize future coverage, always place a bucket at the RIGHTMOST available '.'
- *   within [max(0, i - k), min(n - 1, i + k)].
- * - Precompute lastEmpty[x] = rightmost '.' at or before index x in O(n) time so finding
- *   the rightmost valid bucket spot takes O(1) time.
- * - Once a bucket is placed at bucketPos, it covers up to index (bucketPos + k), so the
- *   next potentially uncovered index is (bucketPos + k + 1).
+ * दिमाग में रखने वाली मुख्य बात:
+ * - किसी hamster (index i) को खाना i - k से i + k के बीच रखी bucket से मिल सकता है।
+ * - लालच (Greedy) यह है कि bucket को जितना हो सके उतना RIGHT (आगे) रखो,
+ *   ताकि आगे आने वाले hamsters भी उसी एक bucket से कवर हो जाएं।
+ * - बार-बार लूप चलाकर '.' ढूँढने के बजाय, पहले ही lastEmpty array में हर जगह के
+ *   लिए "सबसे पास का पिछला '.'" सेव कर लिया ताकि O(1) में मिल जाए।
+ * - जहाँ bucket रखी (bucketPos), वहाँ से वो (bucketPos + k) तक कवर करेगी।
+ *   तो अगला चेक करने वाला index सीधा (bucketPos + k + 1) होगा—बीच का टाइम बचेगा!
  *
- * Tricky Edge Cases:
- * - k = 0: bucket can only cover its own index, which is impossible since buckets go on '.'.
- * - No '.' in range or all '.' are < i - k: return -1.
- * - k >= n: clamp bounds using Math.max(0, i - k) and Math.min(n - 1, i + k).
- * - String with only '.' (no 'H'): returns 0.
+ * कहाँ फँस सकते हैं (Edge Cases):
+ * - k = 0 हो: bucket सिर्फ अपनी जगह कवर कर पाएगी, जो संभव नहीं है।
+ * - रेंज में '.' ही न मिले या मिले भी तो (i - k) से पीछे हो: सीधा -1।
+ * - k बड़ा हो: min/max से array के बाहर (0 से n - 1 के बाहर) जाने से बचाना है।
+ * - कोई 'H' ही न हो: 0 buckets।
  *
- * Complexity:
- * - Time Complexity: O(n)
- * - Space Complexity: O(n) for lastEmpty array
+ * Time: O(n) | Space: O(n)
+
  */
 public class MinimumFoodBucketsRangeK {
 

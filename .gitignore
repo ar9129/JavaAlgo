@@ -31,3 +31,4 @@ bin/
 out/
 target/
 *.iml
+.idea/
